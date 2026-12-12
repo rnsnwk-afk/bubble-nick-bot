@@ -12,6 +12,7 @@ import unittest
 
 os.environ.setdefault("BOT_TOKEN", "123456:TEST")
 
+from bot import texts  # noqa: E402
 from bot.db import Database  # noqa: E402
 from bot.services import tme  # noqa: E402
 from bot.services.checker import Checker, CheckerBusy, DemoBackend, Flood  # noqa: E402
@@ -358,3 +359,22 @@ class GateSilentSubscribeTest(SearchRefTest):
         self.assertTrue(await gate.check(20))           # just used the bot, never pressed «Я подписался»
         self.assertTrue(await gate.check(20))
         self.assertEqual((await self.db.get_user(1))["refs"], 1)
+
+
+class FragmentResultTest(SearchRefTest):
+    async def test_five_letter_search_reports_fragment_lots(self):
+        class AllFragment(FakeBackend):
+            async def check(self, name):
+                self.calls.append(name)
+                return "fragment"
+        self.searcher.checker = Checker(self.db, AllFragment(), 0.0, 10_000, 1800)
+        await self.searcher.checker.start()
+        self.addAsyncCleanup(self.searcher.checker.stop)
+        await self.db._exec("UPDATE users SET premium_until = ? WHERE user_id = 1", (int(time.time()) + 86400,))
+        res = await self.searcher.run(1, "5")
+        self.assertEqual(res["free"], [])
+        self.assertTrue(0 < len(res["fragment"]) <= 10)
+        self.assertTrue(all(len(n) == 5 for n in res["fragment"]))
+        text = texts.found(res["free"], res["label"], res["fragment"])
+        self.assertIn("fragment.com/username/", text)
+        self.assertNotIn("всё занято", text)

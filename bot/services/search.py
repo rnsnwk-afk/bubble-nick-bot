@@ -12,6 +12,7 @@ from bot.services.names import beautiful, from_mask, generate, mask_problem, nor
 
 LABELS = {"6": "6 символов", "5": "5 символов", "word": "по слову", "mask": "по маске"}
 PREMIUM_KINDS = {"5", "mask"}
+FRAGMENT_MAX = 10
 
 
 class SearchError(Exception):
@@ -90,5 +91,8 @@ class Searcher:
             await self.db.refund_search(uid, source)
             raise SearchError("busy", retry_in=retry)
         label = LABELS[kind] + (f" «{arg}»" if arg else "")
-        return {"free": [n for n in names if results.get(n) == "free"], "checked": len(results), "failed": failed,
+        return {"free": [n for n in names if results.get(n) == "free"],
+                # short names Telegram sells via Fragment: not free, but can be bought right away
+                "fragment": [n for n in names if results.get(n) == "fragment"][:FRAGMENT_MAX],
+                "checked": len(results), "failed": failed,
                 "total": len(names), "label": label, "source": source}

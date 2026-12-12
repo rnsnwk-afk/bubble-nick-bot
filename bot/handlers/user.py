@@ -151,7 +151,7 @@ async def run_find(message: Message, uid: int, kind: str, arg: str, db: Database
     finally:
         _busy.discard(uid)
     _last[uid] = (kind, arg)
-    text = texts.found(res["free"], res["label"])
+    text = texts.found(res["free"], res["label"], res.get("fragment", ()))
     if res["failed"]:
         text += f"\n\n{texts.e('⏳')} Не успел проверить {res['failed']}: пауза Telegram."
     q = await searcher.quota(await db.get_user(uid))

@@ -45,7 +45,7 @@
   const MODES = [
     { id: '6', title: '6 символов', sub: 'красивые и читаемые', icon: 'sparkle' },
     { id: 'word', title: 'По слову', sub: 'coffee → coffeehub', icon: 'text' },
-    { id: '5', title: '5 символов', sub: 'короткие и редкие', icon: 'sparkle', premium: true },
+    { id: '5', title: '5 символов', sub: 'свободные и лоты Fragment', icon: 'sparkle', premium: true },
     { id: 'mask', title: 'По маске', sub: 'max** · CVCVC', icon: 'hash', premium: true },
   ];
 
@@ -83,7 +83,12 @@
         <div class="name-row"><code>@${esc(n)}</code>
           <button class="round" data-copy="${esc(n)}" aria-label="Скопировать">${icon('copy')}</button></div>`).join('')}</div>
         <p class="muted" style="margin:0;font-size:12px">Займи ник: Настройки Telegram → Изменить профиль → Имя пользователя.</p>`
-        : `<div class="empty"><p class="display">Всё занято</p><p class="muted">Жми «Найти ещё», подберу новые варианты.</p></div>`;
+        : (r.fragment && r.fragment.length
+          ? `<div class="card stack"><b>Бесплатных нет</b><p class="muted" style="margin:0;font-size:13px">Короткие ники Telegram не отдаёт даром, а продаёт на аукционе Fragment. Эти доступны к покупке:</p></div>`
+          : `<div class="empty"><p class="display">Всё занято</p><p class="muted">Жми «Найти ещё», подберу новые варианты.</p></div>`);
+      if (r.fragment && r.fragment.length) results += `<span class="eyebrow">Можно купить на Fragment</span><div class="names">${r.fragment.map((n) => `
+        <div class="name-row"><code>@${esc(n)}</code><span class="tag">Fragment</span>
+          <button class="round" data-frag="${esc(n)}" aria-label="Открыть на Fragment">${icon('external')}</button></div>`).join('')}</div>`;
       if (r.failed) results += `<p class="muted" style="margin:0;font-size:12px">Не успел проверить ${r.failed}: пауза Telegram.</p>`;
     }
     return `
@@ -181,6 +186,7 @@
       haptic(); return render('none');
     }
     if (ds.copy) return copy(ds.copy);
+    if (ds.frag) { const u = `https://fragment.com/username/${encodeURIComponent(ds.frag)}`; return tg ? tg.openLink(u) : window.open(u); }
     if (ds.unwatch) { try { me.watch = (await post('/api/watch/remove', { name: ds.unwatch })).watch; render('none'); } catch (e) { toast(e.message); } return; }
     if (ds.buy) return buy(ds.buy, el);
     switch (el.id) {
@@ -226,7 +232,7 @@
       if (s.status === 'running') { if (tab === 'find') updateProgress(); continue; }
       st.running = false;
       if (s.quota) me.quota = s.quota;
-      if (s.status === 'done') { st.result = s.result; notify(s.result.free.length ? 'success' : 'warning'); }
+      if (s.status === 'done') { st.result = s.result; notify(s.result.free.length || (s.result.fragment || []).length ? 'success' : 'warning'); }
       else st.error = ({ limit: 'Поиски на сегодня закончились. Пригласи друга (+поиски) или загляни в Профиль за пакетом.',
         busy: `Проверка на паузе из-за лимитов Telegram. Попробуй ${s.retry_in ? `через ${Math.max(1, Math.round(s.retry_in / 60))} мин` : 'позже'}, поиск не списан.`,
         bad_mask: `Маска не подходит: ${s.detail}`, bad_word: 'Напиши слово латиницей' })[s.code] || 'Не получилось, попробуй ещё раз';

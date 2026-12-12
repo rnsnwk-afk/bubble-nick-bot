@@ -91,7 +91,7 @@ def find_menu(premium: bool) -> str:
     return (f"{e('✨')} <b>Найти юзернейм</b>\n{LINE}\nПодберу красивые варианты, проверю и покажу только свободные.\n\n"
             f"• <b>6 символов</b>: легко читаются, вроде <code>lorena</code>, <code>bakimo</code>\n"
             f"• <b>По слову</b>: coffee → coffeehub, getcoffee…\n"
-            f"• <b>5 символов</b> {e('💎')}: короткие и редкие\n"
+            f"• <b>5 символов</b> {e('💎')}: редкие свободные и лоты Fragment\n"
             f"• <b>По маске</b> {e('💎')}: свой шаблон{lock}")
 
 
@@ -101,11 +101,18 @@ ASK_MASK = (f"{e('🎯')} <b>Маска</b>\nПришли шаблон длин�
             f"Примеры: <code>max**</code> → maxen, maxio · <code>CVCVC</code> → lorin, tumek · <code>neo##</code> → neo27")
 
 
-def found(names: list[str], label: str) -> str:
+def found(names: list[str], label: str, fragment: list[str] | tuple = ()) -> str:
+    frag = ""
+    if fragment:
+        frag = (f"\n\n{e('💎')} <b>Можно купить на Fragment</b>\n"
+                + "\n".join(f'<a href="https://fragment.com/username/{h(n)}">@{h(n)}</a>' for n in fragment))
     if not names:
+        if fragment:
+            return (f"{e('💡')} {label}: бесплатных нет. Короткие ники Telegram не отдаёт даром, "
+                    f"а продаёт на аукционе Fragment. Эти доступны к покупке:{frag}")
         return f"{e('😔')} {label}: в этот раз всё занято. Жми «Ещё», подберу новые варианты."
-    return f"{e('✅')} <b>Свободны</b> · {label}\n{LINE}\n" + "\n".join(f"<code>@{h(n)}</code>" for n in names) + \
-        "\n\nНажми на ник, чтобы скопировать, и займи его: Настройки → Имя пользователя."
+    return (f"{e('✅')} <b>Свободны</b> · {label}\n{LINE}\n" + "\n".join(f"<code>@{h(n)}</code>" for n in names) +
+            "\n\nНажми на ник, чтобы скопировать, и займи его: Настройки → Имя пользователя." + frag)
 
 
 PREMIUM_ONLY = f"{e('💎')} Это доступно в Premium."
