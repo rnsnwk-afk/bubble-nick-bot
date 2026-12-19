@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/Telegram_Stars-F5B700?logo=telegram&logoColor=white" alt="Telegram Stars">
   <img src="https://img.shields.io/badge/Telegram-Mini_App-26A5E4?logo=telegram&logoColor=white" alt="Mini App">
   <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-View_and_Reference-lightgrey" alt="View and Reference License"></a>
 </p>
 
 <p align="center"><b>Попробовать:</b> <a href="https://t.me/BubbleNickBot">@BubbleNickBot</a>. Подпишись на канал из приветствия и нажми «Найти юзернейм» или открой Mini App. Бесплатно 3 поиска в день.</p>
