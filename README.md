@@ -1,24 +1,26 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(max-width: 576px)" srcset="docs/readme/compact.svg">
+    <img src="docs/readme/cover.svg" width="100%" alt="Bubble Nick — Поиск свободных юзернеймов">
+  </picture>
+</p>
 
-# Bubble Nick
+<p align="center">
+  <a href="https://t.me/BubbleNickBot"><img src="docs/readme/demo-peach.svg" alt="Демо" width="105"></a> &nbsp;
+  <a href="#start"><img src="docs/readme/start.svg" alt="Запуск" width="112"></a>
+</p>
 
-**Поиск свободных красивых юзернеймов: 5–6 символов, маски, слежка, рефералы и Mini App.**
+<p align="center"><strong>Поиск свободных красивых юзернеймов: 5–6 символов, маски, слежка, рефералы и Mini App.</strong></p>
 
-[![tests](https://github.com/rnsnwk-afk/bubble-nick-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/bubble-nick-bot/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white) ![aiogram](https://img.shields.io/badge/aiogram-3.x-2CA5E0?logo=telegram&logoColor=white) ![Telegram Stars](https://img.shields.io/badge/оплата-Telegram%20Stars-F5B700) ![Mini App](https://img.shields.io/badge/Telegram-Mini%20App-26A5E4) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-
-</div>
-
-<p align="center"><a href="https://t.me/BubbleNickBot"><img src="https://img.shields.io/badge/Живое_демо-@BubbleNickBot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="демо"></a></p>
+<p align="center"><sub>Python · aiogram 3 · Telegram Stars · Mini App · SQLite · <a href="LICENSE">MIT</a></sub></p>
 
 <p align="center"><b>Попробовать:</b> <a href="https://t.me/BubbleNickBot">@BubbleNickBot</a>. Подпишись на канал из приветствия и нажми «Найти юзернейм» или открой Mini App. Бесплатно 3 поиска в день.</p>
 
-<p align="center"><img src="docs/banner.png" width="720" alt="banner"></p>
-
-## Скриншоты
+## <a><img src="docs/readme/tag.svg" width="35" alt="" align="absmiddle"></a>Скриншоты
 
 <p align="center"><img src="docs/screens.png" width="100%" alt="Mini App"></p>
 
-## Описание
+## <a><img src="docs/readme/tag.svg" width="35" alt="" align="absmiddle"></a>Описание
 
 Бот находит новые красивые юзернеймы, которые ещё никто не занял. Бесплатно ищет ники из 6 символов и по слову, а в Premium (Telegram Stars) — из 5 символов и по маске. Ещё умеет следить за занятыми именами и проверять имена, присланные текстом или списком.
 
@@ -33,10 +35,10 @@ Bot API **не умеет** проверять, свободен ли юзерн
 
 | Ответ | Статус |
 |---|---|
-| `true` | ✅ свободен |
-| `false` | ❌ занят (скрытый аккаунт, бот или резерв) |
-| `USERNAME_PURCHASE_AVAILABLE` | 💎 продаётся на Fragment (кнопка со ссылкой) |
-| `USERNAME_INVALID` | 🚫 недопустимое имя |
+| `true` | свободен |
+| `false` | занят (скрытый аккаунт, бот или резерв) |
+| `USERNAME_PURCHASE_AVAILABLE` | продаётся на Fragment (кнопка со ссылкой) |
+| `USERNAME_INVALID` | недопустимое имя |
 
 Формат имени (5–32 символа, латиница, цифры и `_`, начинается с буквы) проверяется ещё до очереди, без запросов.
 
@@ -66,7 +68,9 @@ Telegram жёстко ограничивает `checkUsername`. На тесте 
 - **Слежка** (`/watch name` или кнопка): фоновая перепроверка раз в 12 часов, в Premium раз в час. Как только имя освободится, бот напишет.
 - **Premium (Stars):** 600 проверок в день вместо 30, списки до 100 имён, слежка за 50 именами.
 
-## Запуск
+<a id="start"></a>
+
+## <a><img src="docs/readme/terminal.svg" width="35" alt="" align="absmiddle"></a>Запуск
 
 ```bash
 pip install -r requirements.txt
@@ -77,7 +81,7 @@ python tools/login.py .sessions/checker      # вход в запасной ак
 
 Без проверочной сессии бот работает в демо-режиме с примерными статусами.
 
-## Тесты
+## <a><img src="docs/readme/check.svg" width="35" alt="" align="absmiddle"></a>Тесты
 
 ```bash
 python -m unittest -v tests.test_nick   # 17 тестов, без Telegram
@@ -98,6 +102,17 @@ python -m unittest -v tests.test_nick   # 17 тестов, без Telegram
 - **Цены (Stars)**: Premium: неделя 59, месяц 179, год 1290. Пакеты: 10 поисков за 29, 30 за 69, 100 за 179.
 - **Mini App**: вкладки «Найти», «Слежка», «Друзья», «Профиль». Запускай через `./run.sh`: скрипт поднимает туннель и кнопку меню «Найти ник». API проверяет подпись initData.
 
+<details>
+<summary>Баннер проекта</summary>
+
+<p align="center"><img src="docs/banner.png" width="720" alt="Bubble Nick"></p>
+
+</details>
+
 ---
 
-<p align="center">Автор: <b>severom</b> · нужен похожий бот? Пишите в Telegram <a href="https://t.me/cunemu"><b>@cunemu</b></a></p>
+<p align="center">
+  <a href="https://t.me/cunemu"><img src="docs/readme/dm-peach.svg" alt="Написать в Telegram" width="222"></a>
+</p>
+
+[![tests](https://github.com/rnsnwk-afk/bubble-nick-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/bubble-nick-bot/actions/workflows/tests.yml) · [Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
